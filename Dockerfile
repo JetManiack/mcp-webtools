@@ -3,7 +3,7 @@
 # Build stage runs natively on the build host and cross-compiles to the target
 # platform. glebarez/sqlite is pure Go (no CGO), so this is a plain
 # cross-compile.
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine AS builder
 # nodejs/npm: go:generate runs `npm install` + `npm run build` in web/, which
 # bundles the SPA with the esbuild pinned in web/package.json devDependencies.
 # The global esbuild only satisfies the `command -v esbuild` guard in `make
