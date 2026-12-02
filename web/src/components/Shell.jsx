@@ -10,7 +10,7 @@ export default function Shell({ role, pages }) {
   return (
     <div className="app-layout">
       <aside className="sidebar">
-        <div className="sidebar-brand">go-ai-webtools</div>
+        <div className="sidebar-brand">mcp-webtools</div>
         <nav className="sidebar-nav">
           <NavLink
             to="/tool-calls"

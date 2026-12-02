@@ -1,4 +1,4 @@
-# go-ai-webtools
+# mcp-webtools
 
 An MCP server that gives AI agents two web tools — `fetch` and `search` — and
 gives humans a record of how they were used. Every tool call an agent makes is
@@ -98,8 +98,9 @@ the preview cap and `truncated` flag still applied per row.
 
 ### Run locally (stub auth)
 
-For local development without a Keycloak instance, use `--auth-stub` (or
-`AUTH_STUB=true`), which authenticates every human request as a fixed
+For local development without a Keycloak instance, use `--auth-stub`
+(CLI flag only — deliberately no environment variable, so a leaked env var
+cannot switch it on), which authenticates every human request as a fixed
 always-admin identity. **Never use this in a real deployment** — history
 contains every URL and query your agents have sent.
 
@@ -151,7 +152,7 @@ Every flag has an environment-variable equivalent (see `--help`):
 | `--search-timeout` | `SEARCH_TIMEOUT` | `10s` | Per-request timeout for `search` |
 | `--history-preview-bytes` | `HISTORY_PREVIEW_BYTES` | `65536` | Stored response preview cap |
 | `--history-retention` | `HISTORY_RETENTION` | `0` (keep all) | Prune history older than this |
-| `--auth-stub` | `AUTH_STUB` | off | Fixed always-admin identity (dev only) |
+| `--auth-stub` | — (flag only) | off | Fixed always-admin identity (dev only) |
 | `--oidc-issuer` | `OIDC_ISSUER` | — | Keycloak realm issuer URL |
 | `--oidc-client-id` | `OIDC_CLIENT_ID` | — | OIDC client ID |
 | `--oidc-client-secret` | `OIDC_CLIENT_SECRET` | — | OIDC client secret |
@@ -179,7 +180,7 @@ docker build -t webtools .
 docker run -p 8080:8080 -v webtools-data:/app/data webtools --auth-stub
 ```
 
-Published images: `ghcr.io/jetmaniack/go-ai-webtools` (built for `linux/amd64`
+Published images: `ghcr.io/jetmaniack/mcp-webtools` (built for `linux/amd64`
 and `linux/arm64` on every push to `main` and every `v*` tag).
 
 ## Connecting an agent
