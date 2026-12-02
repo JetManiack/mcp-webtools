@@ -251,7 +251,9 @@ func (f *Fetcher) captureAndPage(ctx context.Context, urlRef *url.URL, resp *htt
 
 	rest, done := f.captureRest(ctx, resp.Body, f.cacheBudget-int64(len(page)))
 	if !done {
-		resp.Body.Close() // stop the capture reader; the page is already in hand
+		// Stop the capture reader; the page is already in hand, so a close
+		// error cannot change the result.
+		_ = resp.Body.Close()
 		return f.pageResult(urlRef, resp.StatusCode, contentType, page, 0), false, nil
 	}
 

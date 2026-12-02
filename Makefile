@@ -6,7 +6,7 @@ CMD_DIR     := ./cmd/webtools
 
 VERSION := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 
-GOLANGCI_LINT_VERSION := latest
+GOLANGCI_LINT_VERSION := v2.15.0
 STATICCHECK_VERSION   := latest
 GOSEC_VERSION         := latest
 GOVULNCHECK_VERSION   := latest
